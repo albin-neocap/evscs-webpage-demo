@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EVSCS | Marine Consulting Excellence</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, 'Inter', 'Helvetica', 'Arial', sans-serif;
+            background: #F5F5F7;
+            color: #000;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Glass Header */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.5);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+            padding: 1rem 0;
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #000;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: opacity 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.6;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 8rem 2rem 4rem;
+            background: linear-gradient(135deg, rgba(0, 119, 182, 0.9) 0%, rgba(3, 4, 94, 0.9) 100%),
+                url('https://images.unsplash.com/photo-1605745341112-85968b19335b?w=1920&q=80') center/cover;
+            color: white;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.2);
+            z-index: 0;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            animation: fadeInUp 1s ease-out;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 700;
+            letter-spacing: -2px;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            opacity: 0.95;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: rgba(255, 255, 255, 0.95);
+            color: #000;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: transform 0.3s ease, background 0.3s ease;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .cta-button:hover {
+            background: white;
+            transform: translateY(-2px);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Section Styling */
+        section {
+            padding: 6rem 0;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+
+        section:not(#home) {
+            background: url('https://images.unsplash.com/photo-1621687947404-e41b3d139088?q=80&w=1920') center/cover fixed;
+        }
+
+        section:not(#home)::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #F5F5F7;
+            opacity: 0.5;
+            /* Shows 50% of the image */
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.7;
+            margin-bottom: 3rem;
+            max-width: 600px;
+        }
+
+        /* Bento Grid - Fixed for 4 cards */
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1px;
+            background: rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .bento-card {
+            background: white;
+            padding: 2.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .bento-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 119, 182, 0.25);
+        }
+
+        .bento-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .bento-card p {
+            opacity: 0.8;
+            line-height: 1.7;
+        }
+
+        .icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        /* Image Grid */
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1px;
+            background: rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            margin: 3rem 0;
+        }
+
+        .image-card {
+            aspect-ratio: 16/10;
+            overflow: hidden;
+            position: relative;
+            background: white;
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .image-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1.5rem;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .image-card:hover .image-overlay {
+            transform: translateY(0);
+        }
+
+        /* Team Grid - Fixed for 9 cards (3x3) */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .team-card {
+            background: white;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 119, 182, 0.25);
+            border-color: #0077B6;
+        }
+
+        .team-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .team-location {
+            opacity: 0.6;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .team-role {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            opacity: 0.8;
+        }
+
+        /* Stats Section - Fixed for 4 cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1px;
+            background: rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            margin-top: 3rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 119, 182, 0.25);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #0077B6 0%, #03045E 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            opacity: 0.7;
+            font-size: 0.95rem;
+        }
+
+        /* Service Categories - Fixed 2x2 */
+        .service-categories {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1px;
+            background: rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            margin: 3rem 0;
+        }
+
+        .service-category {
+            background: white;
+            padding: 2.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .service-category:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 119, 182, 0.25);
+        }
+
+        .service-category h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+        }
+
+        .service-category ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .service-category li {
+            padding: 0.75rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            opacity: 0.85;
+        }
+
+        .service-category li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #0077B6;
+        }
+
+        /* Services List */
+        .services-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .service-item {
+            background: white;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .service-item:hover {
+            border-color: #0077B6;
+            transform: translateX(6px);
+            box-shadow: 0 5px 15px rgba(0, 119, 182, 0.1);
+        }
+
+        .service-item::before {
+            content: '→';
+            font-size: 1.5rem;
+            color: #0077B6;
+            flex-shrink: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .service-item:hover::before {
+            transform: translateX(4px);
+        }
+
+        /* Research Section - Fixed 2x2 */
+        .research-topics {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .research-card {
+            background: white;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            padding: 2rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .research-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 119, 182, 0.25);
+            border-color: #0077B6;
+        }
+
+        .research-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .research-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .research-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .research-card li::before {
+            content: '●';
+            position: absolute;
+            left: 0;
+            color: #0077B6;
+        }
+
+        /* Contact Section */
+        .contact-info {
+            background: white;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            padding: 3rem;
+            margin-top: 3rem;
+            text-align: center;
+        }
+
+        .contact-item {
+            margin: 1.5rem 0;
+            font-size: 1.1rem;
+        }
+
+        .contact-item strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        /* Feature Showcase */
+        .feature-showcase {
+            background: white;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            padding: 3rem;
+            margin: 3rem 0;
+        }
+
+        .feature-showcase h3 {
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            font-weight: 600;
+        }
+
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .feature-icon {
+            flex-shrink: 0;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #0077B6 0%, #03045E 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .feature-item:hover .feature-icon {
+            transform: rotate(360deg) scale(1.1);
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .certifications {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .services-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+
+            .hero {
+                padding: 6rem 1.5rem 3rem;
+            }
+
+            section {
+                padding: 4rem 0;
+            }
+
+            .bento-grid,
+            .team-grid,
+            .research-topics,
+            .service-categories,
+            .image-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .services-list {
+                grid-template-columns: 1fr;
+            }
+
+            .feature-list {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            nav {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .nav-links {
+                width: 100%;
+                justify-content: flex-start;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Glass Header -->
+    <header>
+        <nav>
+            <div class="logo">EVSCS</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#capabilities">Capabilities</a></li>
+                <li><a href="#team">Team</a></li>
+                <li><a href="#research">Research</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Endeavor & Virtue Shipping Consultant Service</h1>
+            <p>Independent marine consulting excellence for the global shipping industry with uncompromising quality
+                standards</p>
+            <a href="#contact" class="cta-button">Get In Touch →</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About EVSCS</h2>
+            <p class="section-subtitle">Professional marine services providing comprehensive solutions across the
+                shipping industry pursuing green cycling and sustainability.</p>
+
+            <div class="bento-grid">
+                <div class="bento-card">
+                    <span class="icon">◆</span>
+                    <h3>Vision</h3>
+                    <p>To be an independent and recognized marine consulting company with high quality standards. To
+                        become a known marine assets evaluator fairly and professionally.</p>
+                </div>
+                <div class="bento-card">
+                    <span class="icon">●</span>
+                    <h3>Mission</h3>
+                    <p>A trustworthy shipping industry partner for global clients through marine surveys. Dedication for
+                        marine risks management and control via positive interaction with concerned parties.</p>
+                </div>
+                <div class="bento-card">
+                    <span class="icon">■</span>
+                    <h3>Values</h3>
+                    <p>Swiftness and cost-effectiveness, fairness and justice, patience and warmth. Protecting
+                        portfolios and investments through dedicated services.</p>
+                </div>
+                <div class="bento-card">
+                    <span class="icon">+</span>
+                    <h3>Commitment</h3>
+                    <p>Become the most trusted shipping industry partner for improving standards of compliance,
+                        training, and asset maintenance worldwide.</p>
+                </div>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">9</div>
+                    <div class="stat-label">Expert Team Members</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">7</div>
+                    <div class="stat-label">Global Locations</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">25+</div>
+                    <div class="stat-label">Years Experience</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">ISO</div>
+                    <div class="stat-label">9001:2015 Certified</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title">Service Scope</h2>
+            <p class="section-subtitle">Comprehensive marine consulting and technical services tailored to your needs
+            </p>
+
+            <div class="service-categories">
+                <div class="service-category">
+                    <h3>Ship Registration & Certification</h3>
+                    <ul>
+                        <li>Ship registration and documentation</li>
+                        <li>Yacht registration services</li>
+                        <li>Company incorporation assistance</li>
+                        <li>Bareboat charter registration</li>
+                        <li>Vessel eligibility assessment</li>
+                        <li>Crew certification management</li>
+                        <li>Class and statutory surveys</li>
+                        <li>Ownership change procedures</li>
+                    </ul>
+                </div>
+                <div class="service-category">
+                    <h3>Ship & Cargo Surveys</h3>
+                    <ul>
+                        <li>Pre-purchase surveys for banking</li>
+                        <li>On/off hire condition surveys</li>
+                        <li>Cargo pre-shipment surveys</li>
+                        <li>Draft surveys</li>
+                        <li>Cargo damage assessment</li>
+                        <li>Perishables inspection</li>
+                        <li>Bunkering quantity surveys (BQS)</li>
+                        <li>Bunker detective surveys (BDS)</li>
+                    </ul>
+                </div>
+                <div class="service-category">
+                    <h3>Engineering Projects</h3>
+                    <ul>
+                        <li>Drydocking management</li>
+                        <li>Bottom and underwater surveys</li>
+                        <li>Damage repair management</li>
+                        <li>Cost adjustment services</li>
+                        <li>Retrofitting consultancy</li>
+                        <li>Project supervision</li>
+                        <li>Ship conversion projects</li>
+                        <li>Final settlement assistance</li>
+                    </ul>
+                </div>
+                <div class="service-category">
+                    <h3>Insurance & Investigation</h3>
+                    <ul>
+                        <li>P&I condition surveys</li>
+                        <li>Damage adjustment</li>
+                        <li>Loss prevention studies</li>
+                        <li>Hull & Machinery surveys</li>
+                        <li>Casualty investigation</li>
+                        <li>Particular Average claims</li>
+                        <li>General Average assessment</li>
+                        <li>Additional auditing services</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="image-grid">
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1605745341112-85968b19335b?q=80"
+                        alt="Container Ship at Sea">
+                    <div class="image-overlay">
+                        <h4>Marine Surveys</h4>
+                    </div>
+                </div>
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1496348420488-597b9437d216?q=80" alt="Ship in Drydock">
+                    <div class="image-overlay">
+                        <h4>Drydocking Services</h4>
+                    </div>
+                </div>
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1618317497044-cf78ada06f92?q=80" alt="Cargo Operations">
+                    <div class="image-overlay">
+                        <h4>Cargo Inspection</h4>
+                    </div>
+                </div>
+                <div class="image-card">
+                    <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80" alt="Maritime Port">
+                    <div class="image-overlay">
+                        <h4>Port Operations</h4>
+                    </div>
+                </div>
+            </div>
+
+            <div class="services-list">
+                <div class="service-item">
+                    <span>Flag state inspections</span>
+                </div>
+                <div class="service-item">
+                    <span>ISM/ISPS/MLC auditing</span>
+                </div>
+                <div class="service-item">
+                    <span>PSC inspection consultancy</span>
+                </div>
+                <div class="service-item">
+                    <span>Environmental compliance</span>
+                </div>
+                <div class="service-item">
+                    <span>Crew training programs</span>
+                </div>
+                <div class="service-item">
+                    <span>Fleet inspection regime</span>
+                </div>
+                <div class="service-item">
+                    <span>Asset monitoring service</span>
+                </div>
+                <div class="service-item">
+                    <span>Pre-PSC preparation</span>
+                </div>
+                <div class="service-item">
+                    <span>Vetting assignments</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Capabilities Section -->
+    <section id="capabilities">
+        <div class="container">
+            <h2 class="section-title">Our Capabilities</h2>
+            <p class="section-subtitle">Extensive expertise across all aspects of maritime operations</p>
+
+            <div class="feature-showcase">
+                <h3>Core Competencies</h3>
+                <div class="feature-list">
+                    <div class="feature-item">
+                        <div class="feature-icon">1</div>
+                        <div>
+                            <h4>Technical Excellence</h4>
+                            <p>Experienced marine surveyors qualified in all vessel types from merchant ships to
+                                offshore units</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">2</div>
+                        <div>
+                            <h4>Global Coverage</h4>
+                            <p>International team spanning Asia, Europe, Americas, and Africa for 24/7 service
+                                availability</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">3</div>
+                        <div>
+                            <h4>Regulatory Expertise</h4>
+                            <p>Approved nautical inspectors for multiple flag states including Bahamas, Barbados, and
+                                Vanuatu</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">4</div>
+                        <div>
+                            <h4>Industry Recognition</h4>
+                            <p>ISO 9001:2015 certified with Avetta membership and classification society approvals</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team">
+        <div class="container">
+            <h2 class="section-title">Our Expert Team</h2>
+            <p class="section-subtitle">International marine professionals with decades of combined experience</p>
+
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-name">Marinos Wang</div>
+                    <div class="team-location">Shanghai, China</div>
+                    <div class="team-role">Chief Engineer, Marine Surveyor, Approved Nautical Inspector for Bahamas,
+                        Barbados, and Vanuatu. Expertise in Hull & Machinery surveys and P&I operations.</div>
+                </div>
+                <div class="team-card">
+                    <div class="team-name">Tang Yanli</div>
+                    <div class="team-location">Qingdao, China</div>
+                    <div class="team-role">ISO9001 Auditor, ISM/ISPS/MLC Auditor, Former Germanischer Lloyd surveyor
+                        with 15+ years seafaring experience.</div>
+                </div>
+                <div class="team-card">
+                    <div class="team-name">Wang Kuang-pao</div>
+                    <div class="team-location">Taiwan, R.O.C.</div>
+                    <div class="team-role">First Class Chief Engineer, Lead Auditor, Marine lawsuit witness expert,
+                        Senior marine surveyor.</div>
+                </div>
+                <div class="team-card">
+                    <div class="team-name">Captain Wong Peng Soon</div>
+                    <div class="team-location">Singapore</div>
+                    <div class="team-role">Master Mariner, MSc Maritime Studies from Cardiff University, Expert witness
+                        in legal forums, Chartered Shipbroker.</div>
+                </div>
+                <div class="team-card">
+                    <div class="team-name">Muhammad Sadique</div>
+                    <div class="team-location">Pakistan</div>
+                    <div class="team-role">Port Captain, Supercargo specialist for chemical and gas tankers, Vessel
+                        operations manager.</div>
+                </div>
+                <div class="team-card">
+                    <div class="team-name">Shivandra Singh</div>
+                    <div class="team-location">Poland</div>
+                    <div class="team-role">Master Mariner, Training & HR Manager, Academic Lecturer at Gdynia Maritime
+                        University.</div>
+                </div>
+                <div class="team-card">
+                    <div class="team-name">Nikhil Bhat</div>
+                    <div class="team-location">Nigeria</div>
+                    <div class="team-role">P&I Survey specialist, Technical support expert, Risk assessment professional
+                        across major Nigerian ports.</div>
+                </div>
+                <div class="team-card">
+                    <div class="team-name">Tony Flynn</div>
+                    <div class="team-location">Houston, USA</div>
+                    <div class="team-role">Master Mariner, Offshore safety specialist, GMDSS licensed, Marine fire
+                        fighting certified.</div>
+                </div>
+                <div class="team-card">
+                    <div class="team-name">Liu Sifan</div>
+                    <div class="team-location">Qingdao, China</div>
+                    <div class="team-role">Master Mariner with 25 years experience, DPA/CSO, Marshall Islands Approved
+                        Nautical Inspector.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Research Section -->
+    <section id="research">
+        <div class="container">
+            <h2 class="section-title">Research & Specializations</h2>
+            <p class="section-subtitle">Leading expertise in maritime safety, compliance, and industry standards</p>
+
+            <div class="research-topics">
+                <div class="research-card">
+                    <h4>Pre-Vetting Programs</h4>
+                    <ul>
+                        <li>SIRE - Ship Inspection Report Programme</li>
+                        <li>TMSA - Tanker Management Self Assessment</li>
+                        <li>OVID - Offshore Vessel Inspection Database</li>
+                        <li>MTIS - Marine Terminal Information System</li>
+                        <li>Proactive vetting process preparation</li>
+                        <li>VPQ and VIQ familiarization</li>
+                    </ul>
+                </div>
+                <div class="research-card">
+                    <h4>Flag State Inspections</h4>
+                    <ul>
+                        <li>UNCLOS compliance verification</li>
+                        <li>Flag state responsibility enforcement</li>
+                        <li>Statutory documentation verification</li>
+                        <li>Safety equipment operational testing</li>
+                        <li>Fire fighting and life-saving equipment</li>
+                        <li>Structure and machinery examination</li>
+                    </ul>
+                </div>
+                <div class="research-card">
+                    <h4>Port State Control</h4>
+                    <ul>
+                        <li>PSC inspection preparation</li>
+                        <li>Deficiency rectification assistance</li>
+                        <li>Multiple MOU region expertise</li>
+                        <li>SOLAS, MARPOL, STCW, MLC compliance</li>
+                        <li>Detention prevention strategies</li>
+                        <li>Root cause analysis</li>
+                    </ul>
+                </div>
+                <div class="research-card">
+                    <h4>Fishery Industry</h4>
+                    <ul>
+                        <li>IUU fishing prevention</li>
+                        <li>International fishing license assistance</li>
+                        <li>Fishing vessel certification</li>
+                        <li>Regional Fisheries Bodies compliance</li>
+                        <li>Safety standards implementation</li>
+                        <li>Sustainable fishing practices</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Contact Us</h2>
+            <p class="section-subtitle">Get in touch with our team for professional marine consulting services</p>
+
+            <div class="contact-info">
+                <div class="contact-item">
+                    <strong>Phone</strong>
+                    +86 13701801792
+                </div>
+                <div class="contact-item">
+                    <strong>Email</strong>
+                    Marinos.Wang@139.com<br>
+                    evscsl@139.com
+                </div>
+                <div class="contact-item">
+                    <strong>Location</strong>
+                    Shanghai, China
+                </div>
+                <div class="contact-item">
+                    <strong>Coverage</strong>
+                    Global marine services with regional presence across Asia, Europe, Americas, and Africa
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="certifications">
+                <span>ISO 9001:2015 Certified</span>
+                <span>Avetta Member</span>
+                <span>BMA Approved</span>
+                <span>BMSR Approved</span>
+                <span>Vanuatu Approved</span>
+            </div>
+            <p>© 2026 Neo Cap Solutions LLC. <br> All Rights Reserved.</p>
+            <p style="opacity: 0.6; margin-top: 1rem; font-size: 0.9rem;">Regional Registrar - China | Approved Nautical
+                Inspector</p>
+        </div>
+    </footer>
+
+    <script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all sections
+        document.querySelectorAll('section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Make hero visible immediately
+        document.querySelector('.hero').classList.add('visible');
+    </script>
+</body>
+
+</html>
